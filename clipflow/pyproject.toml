@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipflow"
+version = "0.1.0"
+description = "Semantic memory clipboard manager with placeholder DSL"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1.0",
+    "pyyaml>=6.0",
+    "python-dateutil>=2.8.0",
+    "aiohttp>=3.9.0",
+    "websockets>=12.0",
+    "bcrypt>=4.1.0",
+    "pyjwt>=2.8.0",
+    "cryptography>=41.0.0",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.19.0",
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.12.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+]
+embedder = [
+    "sentence-transformers>=2.3.0",
+    "torch>=2.1.0",
+    "numpy>=1.26.0",
+]
+web = [
+    "jinja2>=3.1.0",
+]
+
+[project.scripts]
+clipflow = "clipflow.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["clipflow*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true

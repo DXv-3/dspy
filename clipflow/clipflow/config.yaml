@@ -1,0 +1,19 @@
+database:
+  path: ~/.clipflow/clipflow.db
+
+capture:
+  enabled: true
+  interval: 0.5
+
+cloud:
+  enabled: false
+  url: ""
+  sync_interval: 60
+
+embedder:
+  model: all-MiniLM-L6-v2
+  device: cpu
+
+session:
+  gap_threshold: 120
+  app_gap_threshold: 30
